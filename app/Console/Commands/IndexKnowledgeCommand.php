@@ -73,7 +73,7 @@ class IndexKnowledgeCommand extends Command
         }
 
         // Step 2: Generate vector embeddings via Gemini API
-        $this->info("2. Generating vector embeddings using Google text-embedding-004...");
+        $this->info("2. Generating vector embeddings using Google gemini-embedding-001...");
         $embeddings = [];
         $bar = $this->output->createProgressBar($totalChunks);
         $bar->start();
@@ -103,7 +103,7 @@ class IndexKnowledgeCommand extends Command
         try {
             // Delete collection if it exists to wipe old/stale data
             $qdrantService->deleteCollection($collectionName);
-            // Create collection (standard size for text-embedding-004 is 768 dimensions)
+            // Create collection (standard size for gemini-embedding-001 is 768 dimensions)
             $qdrantService->createCollection($collectionName, 768);
             $this->info("Collection '{$collectionName}' has been successfully recreated.");
         } catch (Exception $e) {

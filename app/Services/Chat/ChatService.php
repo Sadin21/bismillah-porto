@@ -75,7 +75,7 @@ class ChatService
         $this->promptBuilder = $promptBuilder;
         $this->citationBuilder = $citationBuilder;
         $this->apiKey = config('services.gemini.key') ?? env('GEMINI_API_KEY', '');
-        $this->model = 'gemini-2.5-flash';
+        $this->model = config('services.gemini.model') ?? env('GEMINI_MODEL', 'gemini-flash-latest');
     }
 
     /**

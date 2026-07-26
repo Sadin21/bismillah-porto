@@ -47,7 +47,7 @@ class EmbeddingService
     public function __construct()
     {
         $this->apiKey = config('services.gemini.key') ?? env('GEMINI_API_KEY', '');
-        $this->model = 'text-embedding-004';
+        $this->model = 'gemini-embedding-001';
     }
 
     /**
@@ -79,7 +79,8 @@ class EmbeddingService
                             'text' => $text
                         ]
                     ]
-                ]
+                ],
+                'outputDimensionality' => 768
             ]);
 
             // Handle API failure responses.
@@ -134,7 +135,8 @@ class EmbeddingService
                             'text' => $text
                         ]
                     ]
-                ]
+                ],
+                'outputDimensionality' => 768
             ];
         }, $texts);
 
